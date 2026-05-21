@@ -1,0 +1,11 @@
+variable "name" {}
+variable "location" {}
+variable "resource_group_name" {}
+variable "zone" {}
+variable "subnet_id" {}
+variable "network_security_group_id" {}
+variable "private_ip_address_allocation" {}
+variable "size" {}
+variable "admin_username" {}
+variable "admin_password" {}
+variable "custom_data_base64" {}
