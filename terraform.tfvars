@@ -83,7 +83,7 @@ vms = {
     zone           = "3"
     size           = "Standard_DC1ds_v3"
     admin_username = "praveen"
-    admin_password = "CHANGE_ME"
+    admin_password = "ChangeMe!2345Aa"
     custom_data    = <<-EOT
       #!/bin/bash
 
@@ -139,7 +139,7 @@ vms = {
     zone           = "3"
     size           = "Standard_DC1ds_v3"
     admin_username = "praveen"
-    admin_password = "CHANGE_ME"
+    admin_password = "ChangeMe!2345Aa"
     custom_data    = <<-EOT
       #!/bin/bash
 

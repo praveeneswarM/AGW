@@ -11,10 +11,17 @@ resource "azurerm_network_interface" "this" {
 }
 
 resource "azurerm_network_interface_security_group_association" "this" {
-  count = var.network_security_group_id == null ? 0 : 1
+  count = var.enable_nsg_association ? 1 : 0
 
   network_interface_id      = azurerm_network_interface.this.id
   network_security_group_id = var.network_security_group_id
+
+  lifecycle {
+    precondition {
+      condition     = var.network_security_group_id != null
+      error_message = "When enable_nsg_association is true, network_security_group_id must be set."
+    }
+  }
 }
 
 resource "azurerm_linux_virtual_machine" "this" {
@@ -44,4 +51,3 @@ resource "azurerm_linux_virtual_machine" "this" {
 
   custom_data = var.custom_data_base64
 }
-
